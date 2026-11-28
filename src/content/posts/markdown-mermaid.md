@@ -58,17 +58,46 @@ body{background:#0d0d0d;color:#eee;font-family:system-ui,sans-serif;padding:16px
 
 <script>
 const videoUrl = "https://pub-4f5a7f3da62e42ca96c7e87fd47cffe9.r2.dev/video/biohazard-2026-1080p.mp4";
+
 new Artplayer({
     container: "#videoPlayer",
     url: videoUrl,
-    title:"生化危机——爆发夜",
-    isAutoSize:true,
-    playbackRate:true,
-    theme:"#23ade5",
-    setting:true,
-    screenshot:true,
-    fullscreen:true,
-    fullscreenWeb:true
-})
+    title: "生化危机——爆发夜",
+    isAutoSize: true,
+    playbackRate: true,
+    theme: "#23ade5",
+    setting: true,
+    hotkey: true,
+    fullscreen: true,
+    fullscreenWeb: true,
+    screenshot: true,
+    controls: [
+        {
+            name: "download",
+            index: 11,
+            position: "right",
+            html: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3v10.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4L10 13.6V3h2zM4 19h16v2H4v-2z"/></svg>',
+            tooltip: "下载视频",
+            click: async function () {
+                try {
+                    const res = await fetch(videoUrl);
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = blobUrl;
+                    a.download = "生化危机——爆发夜.mp4";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(blobUrl);
+                } catch (e) {
+                    // R2 没开 CORS 时的兜底：新标签页打开，右键另存
+                    window.open(videoUrl, "_blank");
+                }
+            }
+        }
+    ]
+});
 </script>
+
 ****
