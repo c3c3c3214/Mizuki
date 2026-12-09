@@ -56,7 +56,7 @@ body{background:#0d0d0d;color:#eee;font-family:system-ui,sans-serif;padding:16px
 祝好各位，爱你哟！嘿嘿<br>
 
 <script>
-const videoUrl = "https://pub-4f5a7f3da62e42ca96c7e87fd47cffe9.r2.dev/video/biohazard-2026-1080p.mp4";
+const videoUrl = "http://media.acg.haidaoqi.lol/video/biohazard-2026-1080p.mp4";
 
 new Artplayer({
     container: "#videoPlayer",
