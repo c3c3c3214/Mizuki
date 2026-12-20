@@ -1,4 +1,9 @@
-import type { NavBarConfig } from "../types/config";
+---
+drafr:true
+---
+	
+
+	import type { NavBarConfig } from "../types/config";
 import { LinkPreset } from "../types/config";
 
 /**
