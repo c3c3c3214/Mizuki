@@ -133,6 +133,14 @@ export const navBarConfig: NavBarConfig = {
 		// 预设链接：归档
 		LinkPreset.Archive,
 
+		// 站点云图（静态页：public/sites/index.html → /sites/）
+		{
+			name: "站点云图",
+			url: "https://acg.haidaoqi.lol/sites/",
+			icon: "material-symbols:cloud",
+			external: true,
+		},
+
 		// 自定义一级下拉菜单示例：外部链接集合
 		{
 			name: "Links",
