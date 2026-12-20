@@ -1,7 +1,4 @@
-
-
-
-	import type { NavBarConfig } from "../types/config";
+import type { NavBarConfig } from "../types/config";
 import { LinkPreset } from "../types/config";
 
 /**
