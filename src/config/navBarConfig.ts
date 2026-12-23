@@ -134,10 +134,13 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 
 		// 学习站引导页（静态页：public/learn/index.html → /learn/）
+		// 注意：必须是 external: true（绝对地址 + 新标签页打开）——静态页不含 Mizuki 的
+		// #content-wrapper，走 Swup 站内跳转会把加载动画卡死；external 链接会整页打开。
 		{
 			name: "学习站",
-			url: "/learn/",
+			url: "https://acg.haidaoqi.lol/learn/",
 			icon: "material-symbols:school-outline",
+			external: true,
 		},
 
 		// 站点云图（静态页：public/sites/index.html → /sites/）
