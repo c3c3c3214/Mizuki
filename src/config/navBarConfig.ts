@@ -133,6 +133,13 @@ export const navBarConfig: NavBarConfig = {
 		// 预设链接：归档
 		LinkPreset.Archive,
 
+		// 学习站引导页（静态页：public/learn/index.html → /learn/）
+		{
+			name: "学习站",
+			url: "/learn/",
+			icon: "material-symbols:school-outline",
+		},
+
 		// 站点云图（静态页：public/sites/index.html → /sites/）
 		{
 			name: "站点云图",
