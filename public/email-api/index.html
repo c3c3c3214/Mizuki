@@ -464,7 +464,7 @@ footer a:hover{color:#fff}
       url: 'https://revealer.us/blog/osintsearch-vs-emailosint', urlLabel: '对比文章（来源）' },
 
     // ── 二、泄露库类 ──
-    { id: 'hibp', name: 'Have I Been Pwned', host: 'haveibeenpwned.com', cat: 'breach', rank: 13,
+    { id: 'hibp', name: 'Have I Been Pwned', host: 'haveibeenpwned.com', cat: 'breach', rank: 13, aka: 'HIBP pwned 社工库 泄露查询',
       cover: '泄露库：查邮箱命中的泄露站点', key: '订阅后获取 Key', keyType: 'included', selfKey: true,
       price: 'Core 约 $4.39/月起（年付）；Pwned Passwords 免费且无需 Key', band: 'low', hasFree: true,
       note: '可查某邮箱命中的泄露站点；Pwned Passwords 免费、无需 Key。', flags: ['最知名', '免费密码 API'],
@@ -531,7 +531,7 @@ footer a:hover{color:#fff}
     if (state.band === 'low' && !(s.band === 'free' || s.band === 'low')) return false;
     if (state.band === 'high' && !(s.band === 'mid' || s.band === 'high')) return false;
     if (state.q) {
-      var hay = (s.name + ' ' + s.host + ' ' + CATS[s.cat] + ' ' + s.cover + ' ' + s.key + ' ' + s.price + ' ' + s.note + ' ' + (s.flags || []).join(' ') + ' ' + KEYS[s.keyType] + ' ' + BANDS[s.band]).toLowerCase();
+      var hay = (s.name + ' ' + s.host + ' ' + (s.aka || '') + ' ' + CATS[s.cat] + ' ' + s.cover + ' ' + s.key + ' ' + s.price + ' ' + s.note + ' ' + (s.flags || []).join(' ') + ' ' + KEYS[s.keyType] + ' ' + BANDS[s.band]).toLowerCase();
       var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
       for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false;
     }
