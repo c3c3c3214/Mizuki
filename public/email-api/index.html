@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>邮箱注册查询 &amp; API 服务汇总 — 海盗旗工具导航</title>
-<meta name="description" content="「输入邮箱 → 列出注册过的网站」以及背后带 API Key 的服务汇总：直接查询 12 家、泄露库 4 组、开源自建 5 组。可搜索、按类别/预算筛选、对比表、按需求推荐，每一家都给出官方站点直达与拿 Key 的方式。">
+<title>邮箱查询 &amp; API 服务 · 海盗旗工具导航</title>
+<meta name="description" content="海盗旗邮箱查询 & API 服务引导页：6 个推荐功能站点（OSINT Industries、Predicta Search、TraceFind、Apify Holehe、Have I Been Pwned、MailAccess）+ 全部 21 个「输入邮箱 → 列出注册过的网站 / 泄露库 / 开源自建」服务的搜索、筛选、对比表与按需求推荐。">
 <link rel="canonical" href="https://acg.haidaoqi.lol/email-api/">
-<meta property="og:title" content="邮箱注册查询 &amp; API 服务汇总 — 海盗旗工具导航">
-<meta property="og:description" content="21 个「查邮箱注册过哪些网站 / 泄露库 / 开源自建」服务的汇总：覆盖范围、API Key 获取方式、价格、官方站点直达。">
+<meta property="og:title" content="邮箱查询 &amp; API 服务 · 海盗旗工具导航">
+<meta property="og:description" content="查一个邮箱，它在哪些网站注册过？6 个推荐功能站点 + 21 个带 API Key 的服务汇总，每一家都能直达官方站点。">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -19,6 +19,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1160px,94vw);margin:0 auto}
+.anchor{scroll-margin-top:76px}
+/* background */
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
   radial-gradient(900px 520px at 12% -8%,#1d4ed833 0,transparent 60%),
   radial-gradient(760px 480px at 92% 6%,#7c3aed2e 0,transparent 62%),
@@ -35,32 +37,74 @@ a{color:inherit;text-decoration:none}
 .nav nav a:hover{color:var(--ink);background:#ffffff0d}
 .nav nav a.hot{color:#06121f;background:linear-gradient(135deg,var(--acc),#7dd3fc)}
 /* hero */
-.hero{padding:76px 0 26px;text-align:center;position:relative}
+.hero{padding:84px 0 30px;text-align:center;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:2.6px;color:var(--acc);font-weight:800;text-transform:uppercase;border:1px solid #1e3a5f;background:#0b1730;padding:6px 14px;border-radius:999px}
-.hero h1{font-size:clamp(32px,5.2vw,62px);line-height:1.1;margin:22px auto 14px;max-width:1000px;font-weight:900;letter-spacing:-1px;background:linear-gradient(100deg,#fff 12%,#7dd3fc 46%,#a78bfa 72%,#fbbf24 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(34px,5.4vw,66px);line-height:1.08;margin:22px auto 14px;max-width:1000px;font-weight:900;letter-spacing:-1px;background:linear-gradient(100deg,#fff 12%,#7dd3fc 46%,#a78bfa 72%,#fbbf24 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lede{color:var(--mut);font-size:clamp(15px,1.6vw,18px);max-width:760px;margin:0 auto}
 .hero p.lede b{color:#dbe7ff}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:13px;border:1px solid var(--line2);background:#0d1630;color:var(--ink);font-weight:800;font-size:15px;transition:.18s;cursor:pointer;font-family:inherit}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:13px;border:1px solid var(--line2);background:#0d1630;color:var(--ink);font-weight:800;font-size:15px;transition:.18s;cursor:pointer;font-family:inherit}
 .btn:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 34px #38bdf82e}
 .btn.primary{background:linear-gradient(135deg,#0ea5e9,#38bdf8);border-color:transparent;color:#04121f}
 .btn.gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#231400}
 .btn.ghost{background:transparent}
-.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.btn.sm{padding:9px 15px;font-size:13.5px;border-radius:10px}
 .btn.xs{padding:5px 10px;font-size:12.5px;border-radius:8px}
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:42px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:44px 0 10px}
 .stat{border:1px solid var(--line);background:linear-gradient(180deg,#0d1630e6,#0a1124cc);border-radius:16px;padding:16px 14px;text-align:center;position:relative;overflow:hidden}
 .stat:after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.6}
-.stat b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.stat b{display:block;font-size:clamp(22px,2.8vw,32px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .stat span{font-size:12.5px;color:var(--mut)}
 /* section heads */
-.sec{padding:44px 0 6px}
-.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sec{padding:46px 0 6px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
 .sec-h h2{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.4px}
 .sec-h p{margin:4px 0 0;color:var(--mut);font-size:14px}
-.anchor{scroll-margin-top:76px}
-/* toolbar */
+/* featured site cards（与学习站引导页同一套 .site / .feats / .links 结构） */
+.sites{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.site{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#0d1630f2,#0a1124e6);padding:26px;overflow:hidden;transition:.2s}
+.site:hover{border-color:var(--line2);transform:translateY(-3px);box-shadow:0 24px 60px #0009}
+.site .glow{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(80px);opacity:.24;top:-140px;right:-100px;pointer-events:none}
+.site.em .glow{background:#38bdf8}
+.site.ee .glow{background:#34d399}
+.site.gold .glow{background:#fbbf24}
+.site.pink .glow{background:#f472b6}
+.site.violet .glow{background:#a78bfa}
+.site .tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:1.4px;color:var(--acc);border:1px solid #1e3a5f;background:#0b1730;padding:5px 11px;border-radius:999px}
+.site.ee .tag{color:var(--ok);border-color:#1c5340;background:#0b2019}
+.site.gold .tag{color:var(--gold);border-color:#5b4413;background:#221807}
+.site.pink .tag{color:var(--pink);border-color:#5b2442;background:#220d1c}
+.site.violet .tag{color:#c4b5fd;border-color:#3b2c6e;background:#150f2e}
+.site h3{font-size:26px;margin:16px 0 4px;font-weight:900;letter-spacing:-.3px}
+.site .host{color:var(--mut);font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.site p.desc{color:#b9c8e8;font-size:14.5px;margin:12px 0 0}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}
+.feat{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);background:#0a1226;border-radius:12px;padding:9px 11px;font-size:13px;color:#cdd8f5}
+.feat i{font-style:normal;flex:0 0 auto}
+.feat b{display:block;color:#fff;font-size:13.5px}
+.feat small{color:var(--mut);font-size:12px;display:block;line-height:1.45}
+.site .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+/* daily band（三类服务） */
+.daily{border:1px solid var(--line);border-radius:22px;background:
+  radial-gradient(600px 200px at 0% 0%,#1d4ed833,transparent 70%),
+  radial-gradient(600px 200px at 100% 100%,#7c3aed2a,transparent 70%),#0a1124e6;padding:26px;display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
+.daily h3{margin:0 0 6px;font-size:24px;font-weight:900}
+.daily p{margin:0;color:var(--mut);font-size:14.5px}
+.daily .types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dtype{border:1px solid var(--line);background:#0b1430;border-radius:14px;padding:13px;text-align:center;cursor:pointer;transition:.15s;font-family:inherit;color:inherit}
+.dtype:hover{border-color:var(--acc);transform:translateY(-2px)}
+.dtype .ic{font-size:24px}
+.dtype b{display:block;font-size:14px;margin-top:4px}
+.dtype small{color:var(--mut);font-size:11.5px}
+.daily .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px}
+.step .no{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#38bdf8);display:flex;align-items:center;justify-content:center;font-weight:900;color:#04121f;font-size:15px}
+.step h4{margin:12px 0 4px;font-size:17px}
+.step p{margin:0;color:var(--mut);font-size:13.5px}
+/* toolbar（全部 21 个服务：搜索 / 筛选 / 排序） */
 .toolbar{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0d1630f2,#0a1124e6);padding:18px 20px;margin-bottom:16px}
 .tb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tb-row + .tb-row{margin-top:12px}
@@ -108,7 +152,6 @@ select.sel:focus{border-color:var(--acc)}
 .svc dl.meta div{display:grid;grid-template-columns:66px 1fr;gap:8px;font-size:13px;border-top:1px dashed #1a2748;padding-top:5px}
 .svc dt{color:var(--mut);font-weight:700}
 .svc dd{margin:0;color:#cdd8f5;word-break:break-word}
-.svc dd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#070d1c;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:#a5d8ff;white-space:nowrap}
 .svc .svc-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
 .empty{border:1px dashed var(--line2);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
 /* wizard */
@@ -168,8 +211,8 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;colo
 footer .in{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 footer a{color:#b9c8e8}
 footer a:hover{color:#fff}
-@media (max-width:900px){.svcs{grid-template-columns:1fr}.wz-out{grid-template-columns:1fr}.ours{grid-template-columns:1fr}.notes{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.wz-q{grid-template-columns:1fr}}
-@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.sites{grid-template-columns:1fr}.daily{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.wz-out{grid-template-columns:1fr}.ours{grid-template-columns:1fr}.notes{grid-template-columns:1fr}.wz-q{grid-template-columns:1fr}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.feats{grid-template-columns:1fr}.daily .types{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -178,10 +221,9 @@ footer a:hover{color:#fff}
 <header class="nav"><div class="wrap in">
   <a class="logo" href="/"><i>海</i>HAIDAOQI · 工具导航</a>
   <nav>
-    <a href="#list">服务列表</a>
+    <a href="#sites">推荐服务</a>
+    <a href="#list">全部 21 个</a>
     <a href="#choose">怎么选</a>
-    <a href="#table">对比表</a>
-    <a href="#ours">功能站点</a>
     <a href="#notes">提醒</a>
     <a href="https://hack.haidaoqi.lol/" class="hot">安全实验室 →</a>
     <a href="/sites/">站点云图</a>
@@ -191,31 +233,182 @@ footer a:hover{color:#fff}
 
 <main>
   <section class="hero wrap">
-    <span class="eyebrow">EMAIL LOOKUP &amp; API · 邮箱注册查询与 API 服务汇总</span>
-    <h1>一个邮箱，注册过哪些网站？</h1>
-    <p class="lede">把「输入邮箱 → 列出注册过的网站」以及背后<b>带 API Key 的服务</b>整理成一张可筛选的清单：<b>直接查询 12 家</b>、<b>泄露库 4 组</b>、<b>开源自建 5 组</b>。每一家都给出<b>官方站点直达（功能站点）</b>、拿 Key 的方式、价格与备注——可以搜索、按类别 / 预算筛选、看对比表，或者让「怎么选」按需求推荐。</p>
+    <span class="eyebrow">EMAIL LOOKUP &amp; API · 邮箱查询服务导航</span>
+    <h1>查一个邮箱，它在哪些网站注册过？</h1>
+    <p class="lede">这里是海盗旗的<b>邮箱查询 &amp; API 服务引导页</b>：把「输入邮箱 → 列出注册过的网站」以及背后<b>带 API Key 的服务</b>整理成 <b>6 个推荐功能站点</b> + <b>全部 21 个服务</b>（直接查询 / 泄露库 / 开源自建）。每一家都直达官方站点、写清拿 Key 的方式和价格；想按条件找，下面还能搜索、筛选、看对比表、让「怎么选」推荐。</p>
     <div class="ctas">
-      <a class="btn primary" href="#list">🔎 开始筛选服务</a>
-      <a class="btn ghost" href="#choose">🧭 不知道选哪个？按需求推荐</a>
-      <a class="btn gold" href="https://hack.haidaoqi.lol/email">🛡 免费邮箱体检（自己的功能站）→</a>
+      <a class="btn primary" href="https://www.osint.industries/" target="_blank" rel="noopener">🏆 打开 OSINT Industries</a>
+      <a class="btn gold" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">🛡 HIBP · 免费泄露自查</a>
+      <a class="btn ghost" href="#sites">先看看推荐功能站点 ↓</a>
     </div>
     <div class="stats">
-      <div class="stat"><b id="st-total">21</b><span>服务条目</span></div>
-      <div class="stat"><b id="st-self">0</b><span>可在线自助拿 Key</span></div>
-      <div class="stat"><b id="st-free">0</b><span>有免费额度 / 免费开源</span></div>
+      <div class="stat"><b>6</b><span>推荐功能站点</span></div>
+      <div class="stat"><b>21</b><span>服务条目（全部）</span></div>
+      <div class="stat"><b id="st-self">—</b><span>可在线自助拿 Key</span></div>
       <div class="stat"><b>3</b><span>大类：查询 / 泄露 / 自建</span></div>
       <div class="stat"><b>0</b><span>权威答案 —— 结果都只是推断</span></div>
     </div>
   </section>
 
+  <section class="sec wrap anchor" id="sites">
+    <div class="sec-h">
+      <div><h2>推荐功能站点</h2><p>先看这 6 个可以直接打开的站点——覆盖最全、最容易拿 Key、或者免费。每个卡片都是直达入口。</p></div>
+      <a class="btn sm ghost" href="#list">🔎 全部 21 个服务 ↓</a>
+    </div>
+    <div class="sites">
+      <article class="site em">
+        <div class="glow"></div>
+        <span class="tag">🏆 覆盖最全 · 商业 API</span>
+        <h3>OSINT Industries</h3>
+        <div class="host">osint.industries</div>
+        <p class="desc">最贴合「输入邮箱 → 列出注册过的网站」的需求：约 400+ 邮箱模块，付费套餐自带 API Key（POST /v2/request）。注意需要审核，仅限商业或专业用途。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>约 400+ 邮箱模块（另有 43 个高级模块）</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>付费套餐自带 Key · POST /v2/request</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>Intermediate £49/月 · Advanced £99/月</small></div></div>
+          <div class="feat"><i>⚠️</i><div><b>注意</b><small>需要审核，仅限商业或专业用途</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://www.osint.industries/" target="_blank" rel="noopener">打开官网 →</a>
+          <a class="btn sm" href="https://osintverse.com/docs/providers/osint-industries" target="_blank" rel="noopener">API 文档 / 价格</a>
+          <a class="btn sm" href="https://osint-s.com/tools/osint-industries/" target="_blank" rel="noopener">评测</a>
+        </div>
+      </article>
+
+      <article class="site ee">
+        <div class="glow"></div>
+        <span class="tag">🔑 自助 Key · 有免费额度</span>
+        <h3>Predicta Search</h3>
+        <div class="host">predictasearch.com</div>
+        <p class="desc">约 1700+ 来源（社交、泄露库、WHOIS 等），后台自助生成 Key，请求头 <code>x-api-key</code>；支持 email、phone、name、username，按次扣积分，有免费额度。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>约 1700+ 来源（社交、泄露库、WHOIS 等）</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>后台自助生成 · 请求头 x-api-key</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>有免费额度 · Basic €7.99/月起</small></div></div>
+          <div class="feat"><i>🧩</i><div><b>支持</b><small>email · phone · name · username，按次扣积分</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://www.predictasearch.com/" target="_blank" rel="noopener">打开官网 →</a>
+          <a class="btn sm" href="https://www.predictasearch.com/api-docs/v1/introduction" target="_blank" rel="noopener">API v1 文档</a>
+          <a class="btn sm" href="https://osinttools.io/apis/predicta-search/" target="_blank" rel="noopener">API 说明</a>
+        </div>
+      </article>
+
+      <article class="site violet">
+        <div class="glow"></div>
+        <span class="tag">🎯 专查「注册了哪些服务」</span>
+        <h3>TraceFind</h3>
+        <div class="host">tracefind.info</div>
+        <p class="desc">专门查「邮箱注册了哪些服务」：约 500 个邮箱站点、1000 个用户名站点；API Token / OAuth，还提供 MCP 端点。按积分，查无结果退款。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>约 500 个邮箱站点 · 1000 个用户名站点</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>API Token / OAuth · 提供 MCP 端点</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>按积分 · 查无结果退款</small></div></div>
+          <div class="feat"><i>🎯</i><div><b>定位</b><small>「邮箱注册了哪些服务」</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://tracefind.info/" target="_blank" rel="noopener">打开官网 →</a>
+          <a class="btn sm" href="#choose">🧭 怎么选</a>
+        </div>
+      </article>
+
+      <article class="site gold">
+        <div class="glow"></div>
+        <span class="tag">⚡ 按次付费 · 一行 REST</span>
+        <h3>Apify · Holehe 系列 Actor</h3>
+        <div class="host">apify.com</div>
+        <p class="desc">基于 Holehe 的现成云端 Actor，100–200+ 站点；用 Apify 账号 token 一行 REST 调用，按次付费最省心：约 $0.015/次起，批量 $8/1000 邮箱。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>100–200+ 站点</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>Apify 账号 token · REST 一行调用</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>约 $0.015/次起 · 批量 $8/1000 邮箱</small></div></div>
+          <div class="feat"><i>🎭</i><div><b>4 个 Actor</b><small>email-osint-search · vero-api · openosint-email-recon · socialscan-osint</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://apify.com/ntriqpro/email-osint-search" target="_blank" rel="noopener">打开 Actor →</a>
+          <a class="btn sm" href="https://apify.com/vero-api/email-osint" target="_blank" rel="noopener">vero-api</a>
+          <a class="btn sm" href="https://apify.com/complete_analogy/openosint-email-recon" target="_blank" rel="noopener">OpenOSINT Recon</a>
+          <a class="btn sm" href="https://apify.com/ntriqpro/socialscan-osint" target="_blank" rel="noopener">SocialScan</a>
+        </div>
+      </article>
+
+      <article class="site pink">
+        <div class="glow"></div>
+        <span class="tag">🛡 泄露库 · 免费密码 API</span>
+        <h3>Have I Been Pwned</h3>
+        <div class="host">haveibeenpwned.com</div>
+        <p class="desc">最知名的泄露自查站：可查某邮箱命中的泄露站点（订阅后获取 API Key）；Pwned Passwords 查密码是否已泄露——完全免费且无需 Key。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>泄露库：查邮箱命中的泄露站点</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>订阅后获取 Key</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>Core 约 $4.39/月起（年付）</small></div></div>
+          <div class="feat"><i>🆓</i><div><b>免费</b><small>Pwned Passwords 免费且无需 Key</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">打开官网 →</a>
+          <a class="btn sm" href="https://haveibeenpwned.com/API/v3" target="_blank" rel="noopener">API v3 文档</a>
+          <a class="btn sm" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">密码查询</a>
+          <a class="btn sm" href="https://haveibeenpwned.com/Subscription" target="_blank" rel="noopener">订阅页</a>
+        </div>
+      </article>
+
+      <article class="site em">
+        <div class="glow"></div>
+        <span class="tag">🧰 开源 · 自带 REST API</span>
+        <h3>MailAccess</h3>
+        <div class="host">github.com/KatrielMoses/MailAccess</div>
+        <p class="desc">MIT 许可、可自托管：82 个模块可查 5300+ 平台，自带 REST API（<code>X-API-Key</code>）；托管版 Pro $9/月含 <code>/v1/enrich</code> API。</p>
+        <div class="feats">
+          <div class="feat"><i>📦</i><div><b>覆盖</b><small>82 个模块 · 5300+ 平台</small></div></div>
+          <div class="feat"><i>🔑</i><div><b>API Key</b><small>自带 REST API（X-API-Key）· 可自托管</small></div></div>
+          <div class="feat"><i>💰</i><div><b>价格</b><small>免费（MIT）· 托管版 Pro $9/月含 /v1/enrich</small></div></div>
+          <div class="feat"><i>🧰</i><div><b>许可</b><small>MIT · 开源可自建</small></div></div>
+        </div>
+        <div class="links">
+          <a class="btn primary sm" href="https://github.com/KatrielMoses/MailAccess" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn sm" href="https://alterscout.com/tool/mailaccess" target="_blank" rel="noopener">评测与价格</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec wrap anchor" id="cats">
+    <div class="daily">
+      <div>
+        <span class="eyebrow" style="margin-bottom:12px">THREE CATEGORIES · 三类服务</span>
+        <h3>直接查询、泄露库、开源自建</h3>
+        <p>全部 <b>21 个服务</b>按这三类整理：点右边任意一类，下面的「全部服务」会自动筛到该类；也可以直接用搜索框、预算筛选和对比表。</p>
+        <div class="links">
+          <a class="btn sm primary" href="#list">🔎 全部 21 个服务（可搜索 / 筛选）</a>
+          <a class="btn sm" href="#table">📋 对比表</a>
+          <a class="btn sm" href="#choose">🧭 怎么选</a>
+        </div>
+      </div>
+      <div class="types">
+        <button class="dtype" type="button" data-cat="direct"><div class="ic">🔍</div><b>直接查询 · 12 家</b><small>输入邮箱 → 列出注册过的网站</small></button>
+        <button class="dtype" type="button" data-cat="breach"><div class="ic">🛡</div><b>泄露库 · 4 组</b><small>邮箱出现在哪些数据泄露里</small></button>
+        <button class="dtype" type="button" data-cat="oss"><div class="ic">🧰</div><b>开源自建 · 5 组</b><small>Holehe · MailAccess · OpenOSINT</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap anchor" id="path">
+    <div class="sec-h"><div><h2>三步拿到并调用 API Key</h2><p>照着这个顺序走：选一个服务 → 官网自助拿 Key → 发请求自测。</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="no">1</div><h4>选服务</h4><p>看上面 6 个推荐功能站点；不确定就用「怎么选」按用途 / 预算 / 是否自助 Key 推荐，或看对比表。只查你自己或获得授权的邮箱。</p></div>
+      <div class="step"><div class="no">2</div><h4>拿 API Key</h4><p>到官网注册或订阅，后台自助生成 Key（如 Predicta 的 <code>x-api-key</code>、Apify 的账号 token）。官网未核实的三家（EmailOSINT / Behind The Email / OSINTsearch）先用卡片上的对比文章确认官网。</p></div>
+      <div class="step"><div class="no">3</div><h4>调用 &amp; 自测</h4><p>用 curl / Python 发请求（如 <code>POST /v2/request</code>）。想先体验「带 Key → 200 / 无 Key → 401」的 API 调试，去 <a href="https://hack.haidaoqi.lol/api" target="_blank" rel="noopener" style="color:var(--acc);text-decoration:underline">hack.haidaoqi.lol/api</a> 的 Playground 练手（免费）。</p></div>
+    </div>
+  </section>
+
   <section class="sec wrap anchor" id="list">
     <div class="sec-h">
-      <div><h2>服务列表</h2><p>每一张卡片 = 一个可以直达的功能站点：覆盖范围、API Key 怎么拿、价格、备注都写清楚。搜索框同时过滤下面的对比表。</p></div>
+      <div><h2>全部 21 个服务</h2><p>可搜索、按类别 / 预算 / 自助 Key 筛选、按推荐顺序 / 价格 / 名称排序；对比表与列表同步。</p></div>
     </div>
 
     <div class="toolbar" role="search">
       <div class="tb-row">
-        <label class="search"><i>🔎</i><input id="q" type="search" autocomplete="off" placeholder="搜索服务名 / 覆盖 / 价格 / 备注，例如：Apify、£49、MCP、Holehe…" aria-label="搜索服务"></label>
+        <label class="search"><i>🔎</i><input id="q" type="search" autocomplete="off" placeholder="搜索服务名 / 覆盖 / 价格 / 备注，例如：Apify、£49、MCP、HIBP…" aria-label="搜索服务"></label>
         <select class="sel" id="band" aria-label="预算筛选">
           <option value="all">全部预算</option>
           <option value="free">有免费额度</option>
@@ -382,7 +575,7 @@ footer a:hover{color:#fff}
 </main>
 
 <footer><div class="wrap in">
-  <div>© 海盗旗 haidaoqi.lol · 邮箱注册查询 &amp; API 服务汇总 · <a href="https://acg.haidaoqi.lol/">返回 ACG 博客</a></div>
+  <div>© 海盗旗 haidaoqi.lol · 工具导航 · <a href="https://acg.haidaoqi.lol/">返回 ACG 博客</a></div>
   <div><a href="https://hack.haidaoqi.lol/">hack.haidaoqi.lol</a> · <a href="/learn/">学习站</a> · <a href="/sites/">站点云图</a></div>
 </div></footer>
 
@@ -585,11 +778,15 @@ footer a:hover{color:#fff}
     if (er) er.addEventListener('click', function (e) { e.preventDefault(); resetFilters(); });
   }
 
-  function resetFilters() {
-    state.q = ''; state.cat = 'all'; state.band = 'all'; state.selfkey = false; state.sort = 'rec';
-    $('q').value = ''; $('band').value = 'all'; $('sort').value = 'rec'; $('selfkey').checked = false;
-    document.querySelectorAll('#cat-chips .chip').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-cat') === 'all'); });
+  function setCat(cat) {
+    state.cat = cat;
+    document.querySelectorAll('#cat-chips .chip').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-cat') === cat); });
     renderList();
+  }
+  function resetFilters() {
+    state.q = ''; state.band = 'all'; state.selfkey = false; state.sort = 'rec';
+    $('q').value = ''; $('band').value = 'all'; $('sort').value = 'rec'; $('selfkey').checked = false;
+    setCat('all');
   }
 
   // ── 怎么选 wizard ──
@@ -604,7 +801,7 @@ footer a:hover{color:#fff}
     else if (W.budget === 'low') { if (s.band === 'low' || s.band === 'free') { sc += 2; why.push('价格低 / 按次'); } else sc -= 1; }
     else if (W.budget === 'ent') { if (s.band === 'high' || s.band === 'mid') { sc += 1; why.push('中高价档'); } }
     if (W.key === 'self') { if (s.selfKey) { sc += 3; why.push('在线自助拿 Key'); } else sc -= 3; }
-    else if (W.key === 'no') { if (s.keyType === 'open' || s.keyType === 'none' || s.category === 'oss') sc += 2; else if (s.keyType === 'self') sc += 1; }
+    else if (W.key === 'no') { if (s.keyType === 'open' || s.keyType === 'none') sc += 2; else if (s.keyType === 'self') sc += 1; }
     if (s.rank <= 3) sc += 0.5;
     return { sc: sc, why: why };
   }
@@ -627,10 +824,7 @@ footer a:hover{color:#fff}
   }
 
   function init() {
-    // stats
-    $('st-total').textContent = SERVICES.length;
     $('st-self').textContent = SERVICES.filter(function (s) { return s.selfKey; }).length;
-    $('st-free').textContent = SERVICES.filter(function (s) { return s.hasFree; }).length;
 
     $('q').addEventListener('input', function () { state.q = this.value.trim(); renderList(); });
     $('band').addEventListener('change', function () { state.band = this.value; renderList(); });
@@ -638,9 +832,12 @@ footer a:hover{color:#fff}
     $('selfkey').addEventListener('change', function () { state.selfkey = this.checked; renderList(); });
     $('reset').addEventListener('click', resetFilters);
     document.querySelectorAll('#cat-chips .chip').forEach(function (c) {
-      c.addEventListener('click', function () {
-        document.querySelectorAll('#cat-chips .chip').forEach(function (x) { x.classList.remove('on'); });
-        c.classList.add('on'); state.cat = c.getAttribute('data-cat'); renderList();
+      c.addEventListener('click', function () { setCat(c.getAttribute('data-cat')); });
+    });
+    document.querySelectorAll('.dtype[data-cat]').forEach(function (d) {
+      d.addEventListener('click', function () {
+        setCat(d.getAttribute('data-cat'));
+        $('list').scrollIntoView({ behavior: 'smooth' });
       });
     });
     document.querySelectorAll('.chips[data-w]').forEach(function (grp) {
