@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮箱注册查询 &amp; API 服务汇总 — 海盗旗工具导航</title>
+<meta name="description" content="「输入邮箱 → 列出注册过的网站」以及背后带 API Key 的服务汇总：直接查询 12 家、泄露库 4 组、开源自建 5 组。可搜索、按类别/预算筛选、对比表、按需求推荐，每一家都给出官方站点直达与拿 Key 的方式。">
+<link rel="canonical" href="https://acg.haidaoqi.lol/email-api/">
+<meta property="og:title" content="邮箱注册查询 &amp; API 服务汇总 — 海盗旗工具导航">
+<meta property="og:description" content="21 个「查邮箱注册过哪些网站 / 泄露库 / 开源自建」服务的汇总：覆盖范围、API Key 获取方式、价格、官方站点直达。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#05070f; --bg2:#0a0f1f; --card:#0c1326cc; --line:#1e2a47; --line2:#2a3a63;
+  --ink:#e9eeff; --mut:#8ea3c9; --acc:#38bdf8; --acc2:#a78bfa; --gold:#fbbf24; --ok:#34d399; --pink:#f472b6; --red:#f87171;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,94vw);margin:0 auto}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(900px 520px at 12% -8%,#1d4ed833 0,transparent 60%),
+  radial-gradient(760px 480px at 92% 6%,#7c3aed2e 0,transparent 62%),
+  radial-gradient(680px 520px at 50% 108%,#0ea5e922 0,transparent 60%),var(--bg)}
+.bgfx:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 78%)}
+/* top nav */
+.nav{position:sticky;top:0;z-index:50;background:#05070fd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:18px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.4px;font-size:17px;white-space:nowrap}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;color:#04121f;font-weight:900}
+.nav nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{padding:7px 13px;border-radius:9px;color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap}
+.nav nav a:hover{color:var(--ink);background:#ffffff0d}
+.nav nav a.hot{color:#06121f;background:linear-gradient(135deg,var(--acc),#7dd3fc)}
+/* hero */
+.hero{padding:76px 0 26px;text-align:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:2.6px;color:var(--acc);font-weight:800;text-transform:uppercase;border:1px solid #1e3a5f;background:#0b1730;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(32px,5.2vw,62px);line-height:1.1;margin:22px auto 14px;max-width:1000px;font-weight:900;letter-spacing:-1px;background:linear-gradient(100deg,#fff 12%,#7dd3fc 46%,#a78bfa 72%,#fbbf24 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{color:var(--mut);font-size:clamp(15px,1.6vw,18px);max-width:760px;margin:0 auto}
+.hero p.lede b{color:#dbe7ff}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:13px;border:1px solid var(--line2);background:#0d1630;color:var(--ink);font-weight:800;font-size:15px;transition:.18s;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 34px #38bdf82e}
+.btn.primary{background:linear-gradient(135deg,#0ea5e9,#38bdf8);border-color:transparent;color:#04121f}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);border-color:transparent;color:#231400}
+.btn.ghost{background:transparent}
+.btn.sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.btn.xs{padding:5px 10px;font-size:12.5px;border-radius:8px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:42px 0 10px}
+.stat{border:1px solid var(--line);background:linear-gradient(180deg,#0d1630e6,#0a1124cc);border-radius:16px;padding:16px 14px;text-align:center;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.6}
+.stat b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.stat span{font-size:12.5px;color:var(--mut)}
+/* section heads */
+.sec{padding:44px 0 6px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.4px}
+.sec-h p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.anchor{scroll-margin-top:76px}
+/* toolbar */
+.toolbar{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0d1630f2,#0a1124e6);padding:18px 20px;margin-bottom:16px}
+.tb-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tb-row + .tb-row{margin-top:12px}
+.search{flex:1 1 300px;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#070d1c;border-radius:12px;padding:0 12px}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px #38bdf826}
+.search i{font-style:normal;color:var(--mut)}
+.search input{flex:1;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;padding:11px 0;min-width:0}
+.search input::placeholder{color:#5c7099}
+select.sel{background:#070d1c;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;outline:0}
+select.sel:focus{border-color:var(--acc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{cursor:pointer;user-select:none;border:1px solid var(--line2);background:#0a1226;color:var(--mut);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--ink);border-color:var(--acc)}
+.chip.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:#04121f}
+.chip.gold.on{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#231400}
+.chip.rose.on{background:linear-gradient(135deg,#f472b6,#fb7185);color:#2b0716}
+.tb-label{font-size:12.5px;color:var(--mut);font-weight:700;letter-spacing:.6px;margin-right:2px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--mut);user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:999px;background:#1a2748;border:1px solid var(--line2);position:relative;cursor:pointer;transition:.15s;margin:0}
+.switch input:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#8ea3c9;transition:.15s}
+.switch input:checked{background:linear-gradient(135deg,#0ea5e9,#38bdf8);border-color:transparent}
+.switch input:checked:after{left:18px;background:#04121f}
+.switch input:checked + span{color:var(--ink)}
+.count{font-size:13px;color:var(--mut);margin:2px 2px 12px}
+.count b{color:var(--acc)}
+/* service cards */
+.svcs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.svc{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#0d1630f2,#0a1124e6);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;transition:.18s}
+.svc:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 18px 46px #0009}
+.svc .pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.3px;border-radius:999px;padding:3px 9px;border:1px solid var(--line2);background:#0b1730;color:var(--mut);white-space:nowrap}
+.pill.cat-direct{color:var(--acc);border-color:#1e3a5f;background:#0b1730}
+.pill.cat-breach{color:var(--pink);border-color:#5b2442;background:#220d1c}
+.pill.cat-oss{color:var(--ok);border-color:#1c5340;background:#0b2019}
+.pill.k-self{color:var(--ok);border-color:#1c5340;background:#0b2019}
+.pill.k-inc{color:var(--gold);border-color:#5b4413;background:#221807}
+.pill.k-sales{color:var(--red);border-color:#5b2020;background:#220c0c}
+.pill.k-open{color:#a5b4fc;border-color:#2c3470;background:#0d1230}
+.pill.k-none{color:#94a3b8;border-color:#334155;background:#0f172a}
+.pill.free{color:var(--gold);border-color:#5b4413;background:#221807}
+.svc h3{margin:2px 0 0;font-size:20px;font-weight:900;letter-spacing:-.2px}
+.svc .host{color:var(--mut);font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.svc p.desc{color:#b9c8e8;font-size:13.8px;margin:2px 0 0}
+.svc dl.meta{margin:4px 0 0;display:grid;gap:5px}
+.svc dl.meta div{display:grid;grid-template-columns:66px 1fr;gap:8px;font-size:13px;border-top:1px dashed #1a2748;padding-top:5px}
+.svc dt{color:var(--mut);font-weight:700}
+.svc dd{margin:0;color:#cdd8f5;word-break:break-word}
+.svc dd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#070d1c;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:#a5d8ff;white-space:nowrap}
+.svc .svc-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.empty{border:1px dashed var(--line2);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+/* wizard */
+.wizard{border:1px solid var(--line);border-radius:22px;background:
+  radial-gradient(600px 220px at 0% 0%,#1d4ed833,transparent 70%),
+  radial-gradient(600px 220px at 100% 100%,#7c3aed2a,transparent 70%),#0a1124e6;padding:22px 22px 20px}
+.wz-q{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #1a2748}
+.wz-q:last-of-type{border-bottom:0}
+.wz-q > b{font-size:13px;color:var(--mut);letter-spacing:.5px}
+.wz-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.rec{border:1px solid #1c3b5e;border-radius:16px;background:linear-gradient(180deg,#0c1a36f2,#091226f0);padding:15px 16px;display:flex;flex-direction:column;gap:6px}
+.rec .rk{font-size:11.5px;font-weight:900;letter-spacing:1.4px;color:var(--gold)}
+.rec h4{margin:0;font-size:17px;font-weight:900}
+.rec .why{display:flex;gap:6px;flex-wrap:wrap}
+.rec .why span{font-size:11.5px;font-weight:700;color:#9be7c4;border:1px solid #1c5340;background:#0b2019;border-radius:999px;padding:2px 8px}
+.rec p{margin:0;color:var(--mut);font-size:12.8px}
+.rec .svc-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+/* table */
+.tbl-wrap{border:1px solid var(--line);border-radius:18px;overflow:auto;background:#0a1124e6}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid #16213c;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#0c1630;color:var(--mut);font-size:12px;letter-spacing:.6px;white-space:nowrap;z-index:1}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#ffffff06}
+td.nm{font-weight:800;color:#fff;white-space:nowrap}
+td.nm small{display:block;font-weight:500;color:var(--mut);font-size:11.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+td.num{white-space:nowrap}
+/* our sites */
+.ours{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.oursite{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,#0d1630f2,#0a1124e6);padding:20px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.oursite .glow{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(70px);opacity:.22;top:-120px;right:-80px;pointer-events:none;background:#38bdf8}
+.oursite.lime .glow{background:#a3e635}
+.oursite.rose .glow{background:#fb7185}
+.oursite h3{margin:6px 0 0;font-size:21px;font-weight:900}
+.oursite .host{color:var(--mut);font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.oursite p{margin:2px 0 0;color:#b9c8e8;font-size:13.6px}
+.oursite .svc-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+/* notes */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:15px 17px;font-size:13.8px;color:#c6d3f0}
+.note b{display:block;color:#fff;font-size:14.5px;margin-bottom:2px}
+.note.warn{border-color:#5b4413;background:#1c1506cc}
+.note.warn b{color:var(--gold)}
+.note.danger{border-color:#5b2020;background:#1c0c0ccc}
+.note.danger b{color:var(--red)}
+.note.ok{border-color:#1c5340;background:#0a1c16cc}
+.note.ok b{color:var(--ok)}
+/* refs */
+details.refs{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 18px;margin-top:12px}
+details.refs summary{cursor:pointer;font-weight:800;color:var(--acc);font-size:14.5px}
+details.refs ol{margin:10px 0 0;padding-left:1.4em;color:var(--mut);font-size:13px;columns:2;column-gap:28px}
+details.refs li{margin:3px 0;break-inside:avoid}
+details.refs a{color:#b9c8e8;text-decoration:underline;text-decoration-color:#2a3a63}
+details.refs a:hover{color:#fff}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 40px;color:var(--mut);font-size:13px}
+footer .in{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a{color:#b9c8e8}
+footer a:hover{color:#fff}
+@media (max-width:900px){.svcs{grid-template-columns:1fr}.wz-out{grid-template-columns:1fr}.ours{grid-template-columns:1fr}.notes{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.wz-q{grid-template-columns:1fr}}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="nav"><div class="wrap in">
+  <a class="logo" href="/"><i>海</i>HAIDAOQI · 工具导航</a>
+  <nav>
+    <a href="#list">服务列表</a>
+    <a href="#choose">怎么选</a>
+    <a href="#table">对比表</a>
+    <a href="#ours">功能站点</a>
+    <a href="#notes">提醒</a>
+    <a href="https://hack.haidaoqi.lol/" class="hot">安全实验室 →</a>
+    <a href="/sites/">站点云图</a>
+    <a href="/">ACG 博客</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">EMAIL LOOKUP &amp; API · 邮箱注册查询与 API 服务汇总</span>
+    <h1>一个邮箱，注册过哪些网站？</h1>
+    <p class="lede">把「输入邮箱 → 列出注册过的网站」以及背后<b>带 API Key 的服务</b>整理成一张可筛选的清单：<b>直接查询 12 家</b>、<b>泄露库 4 组</b>、<b>开源自建 5 组</b>。每一家都给出<b>官方站点直达（功能站点）</b>、拿 Key 的方式、价格与备注——可以搜索、按类别 / 预算筛选、看对比表，或者让「怎么选」按需求推荐。</p>
+    <div class="ctas">
+      <a class="btn primary" href="#list">🔎 开始筛选服务</a>
+      <a class="btn ghost" href="#choose">🧭 不知道选哪个？按需求推荐</a>
+      <a class="btn gold" href="https://hack.haidaoqi.lol/email">🛡 免费邮箱体检（自己的功能站）→</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="st-total">21</b><span>服务条目</span></div>
+      <div class="stat"><b id="st-self">0</b><span>可在线自助拿 Key</span></div>
+      <div class="stat"><b id="st-free">0</b><span>有免费额度 / 免费开源</span></div>
+      <div class="stat"><b>3</b><span>大类：查询 / 泄露 / 自建</span></div>
+      <div class="stat"><b>0</b><span>权威答案 —— 结果都只是推断</span></div>
+    </div>
+  </section>
+
+  <section class="sec wrap anchor" id="list">
+    <div class="sec-h">
+      <div><h2>服务列表</h2><p>每一张卡片 = 一个可以直达的功能站点：覆盖范围、API Key 怎么拿、价格、备注都写清楚。搜索框同时过滤下面的对比表。</p></div>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="tb-row">
+        <label class="search"><i>🔎</i><input id="q" type="search" autocomplete="off" placeholder="搜索服务名 / 覆盖 / 价格 / 备注，例如：Apify、£49、MCP、Holehe…" aria-label="搜索服务"></label>
+        <select class="sel" id="band" aria-label="预算筛选">
+          <option value="all">全部预算</option>
+          <option value="free">有免费额度</option>
+          <option value="low">免费或低价（≤$10/月 · 按次）</option>
+          <option value="high">中高价（$10+/月 · 企业）</option>
+        </select>
+        <select class="sel" id="sort" aria-label="排序">
+          <option value="rec">推荐顺序</option>
+          <option value="price">价格从低到高</option>
+          <option value="name">名称 A → Z</option>
+        </select>
+      </div>
+      <div class="tb-row">
+        <span class="tb-label">类别</span>
+        <div class="chips" id="cat-chips">
+          <span class="chip on" data-cat="all">全部</span>
+          <span class="chip" data-cat="direct">直接查询 · 列注册站点</span>
+          <span class="chip" data-cat="breach">泄露库</span>
+          <span class="chip" data-cat="oss">开源自建</span>
+        </div>
+      </div>
+      <div class="tb-row">
+        <label class="switch"><input type="checkbox" id="selfkey"><span>只要「在线自助拿 Key」</span></label>
+        <button class="btn xs ghost" id="reset" type="button">↺ 清空筛选</button>
+        <span class="tb-label" style="margin-left:auto">提示：点卡片上的按钮直接打开官方站点（功能站点）</span>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="svcs" id="cards"></div>
+  </section>
+
+  <section class="sec wrap anchor" id="choose">
+    <div class="sec-h">
+      <div><h2>怎么选</h2><p>回答三个问题，按你的需求从 21 个条目里推荐 3 个（实时计算，不联网）。</p></div>
+    </div>
+    <div class="wizard">
+      <div class="wz-q"><b>① 主用途</b>
+        <div class="chips" data-w="need">
+          <span class="chip on" data-v="sites">列出注册过的网站</span>
+          <span class="chip" data-v="breach">查泄露记录</span>
+          <span class="chip" data-v="oss">不花钱 · 自己搭</span>
+          <span class="chip" data-v="risk">企业风控 / 合规</span>
+        </div>
+      </div>
+      <div class="wz-q"><b>② 预算</b>
+        <div class="chips" data-w="budget">
+          <span class="chip gold on" data-v="any">不限</span>
+          <span class="chip gold" data-v="free">有免费额度就行</span>
+          <span class="chip gold" data-v="low">低价 · 按次</span>
+          <span class="chip gold" data-v="ent">中高价可接受</span>
+        </div>
+      </div>
+      <div class="wz-q"><b>③ API Key</b>
+        <div class="chips" data-w="key">
+          <span class="chip rose on" data-v="any">无所谓</span>
+          <span class="chip rose" data-v="self">必须在线自助拿</span>
+          <span class="chip rose" data-v="no">不用 Key（交互工具 / 自建）</span>
+        </div>
+      </div>
+      <div class="wz-out" id="rec-out"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap anchor" id="table">
+    <div class="sec-h">
+      <div><h2>对比表</h2><p>和上面列表用同一组筛选条件（搜索 / 类别 / 预算 / 自助 Key）。</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>服务</th><th>类别</th><th>覆盖范围</th><th>API Key</th><th>价格参考</th><th>备注</th><th>站点</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p style="color:var(--mut);font-size:12.5px;margin:10px 2px 0">* 价格与覆盖范围整理自 2026-12-25 的一次调研（原对话见 <a href="#refs" style="text-decoration:underline">参考来源</a>），实际以各家官网为准。</p>
+  </section>
+
+  <section class="sec wrap anchor" id="ours">
+    <div class="sec-h">
+      <div><h2>自己的功能站点 &amp; 免费工具</h2><p>不想注册任何账号？先用这几个可以直接用的功能站。</p></div>
+    </div>
+    <div class="ours">
+      <article class="oursite lime">
+        <div class="glow"></div>
+        <span class="pill k-self">功能站 · 免费 · 浏览器本地</span>
+        <h3>HACKLAB · 邮箱体检</h3>
+        <div class="host">hack.haidaoqi.lol</div>
+        <p>给一个邮箱地址做体检：语法、MX 能否收信、SPF / DMARC 配没配、RDAP 域名年龄、是不是一次性邮箱、Gmail 别名 —— 0–100 评分和建议。所有查询在浏览器里完成，不查「注册了哪些站」，不碰他人隐私。</p>
+        <div class="svc-links">
+          <a class="btn primary sm" href="https://hack.haidaoqi.lol/email">✉ 邮箱体检 →</a>
+          <a class="btn sm" href="https://hack.haidaoqi.lol/tools">工具箱</a>
+          <a class="btn sm" href="https://hack.haidaoqi.lol/api">申请 API Key</a>
+          <a class="btn sm" href="https://hack.haidaoqi.lol/terminal">终端</a>
+          <a class="btn sm" href="https://hack.haidaoqi.lol/learn">安全讲义</a>
+        </div>
+      </article>
+      <article class="oursite">
+        <div class="glow"></div>
+        <span class="pill k-inc">免费泄露自查 · 免费密码 API</span>
+        <h3>Have I Been Pwned</h3>
+        <div class="host">haveibeenpwned.com</div>
+        <p>最知名的泄露自查站：输入邮箱看它在哪些数据泄露里出现过；Pwned Passwords 查密码是否已泄露，<b>完全免费、无需 Key</b>（k-匿名范围查询）。</p>
+        <div class="svc-links">
+          <a class="btn primary sm" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">打开站点 ↗</a>
+          <a class="btn sm" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">密码查询 ↗</a>
+          <a class="btn sm" href="https://haveibeenpwned.com/API/v3" target="_blank" rel="noopener">API 文档 ↗</a>
+        </div>
+      </article>
+      <article class="oursite rose">
+        <div class="glow"></div>
+        <span class="pill cat-breach">海盗旗 · 站内导航</span>
+        <h3>学习站 &amp; 站点云图</h3>
+        <div class="host">acg.haidaoqi.lol</div>
+        <p>两个课程学习站（弹性力学 em / 数字电路 ee）的总入口；站点云图可以一图看全 haidaoqi.lol 下的所有站点（含安全站 hack 与学习站）。</p>
+        <div class="svc-links">
+          <a class="btn primary sm" href="/learn/">📚 学习站引导页 →</a>
+          <a class="btn sm" href="/sites/">🗺 站点云图</a>
+          <a class="btn sm" href="https://em.haidaoqi.lol/">em 弹性力学</a>
+          <a class="btn sm" href="https://ee.haidaoqi.lol/">ee 数字电路</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec wrap anchor" id="notes">
+    <div class="sec-h">
+      <div><h2>重要提醒</h2><p>这些结果都是「推断」，不是权威答案；用之前请先读完这一节。</p></div>
+    </div>
+    <div class="notes">
+      <div class="note warn"><b>① 结果只是推断</b>没有一家服务能给出权威答案：它们靠「邮箱在站点的注册 / 登录 / 找回密码接口上是否被判定为已存在」或「该邮箱出现在哪些泄露库里」来推断。同一邮箱可能被伪造、被回收，或者站点本身就返回错误结果；唯一权威来源是目标网站自己。</div>
+      <div class="note danger"><b>② Holehe 类工具会「吵」</b>它们会向目标站点发送注册、找回密码请求 —— 可能触发安全提醒，甚至通知邮箱主人；批量探测容易触发站点风控和封禁。</div>
+      <div class="note warn"><b>③ 合规与授权</b>只应查询<b>你自己或获得授权</b>的邮箱；多数服务明确要求合法用途和商业资质（GDPR、《个人信息保护法》等）。中国境内对「社工库」类数据尤其敏感，不建议使用来路不明的查询站。</div>
+      <div class="note ok"><b>④ 别找错工具</b>如果你的需求是「邮箱有效性验证 API」（Hunter、ZeroBounce、NeverBounce、Abstract API、IPQualityScore 等），它们只能判断邮箱是否有效、可送达，<b>不会显示注册过哪些账号</b>；如果你想扫描自己收件箱列出注册 / 订阅账号（Unroll.me、Trim 一类），那类基本不提供 API Key。</div>
+      <div class="note"><b>⑤ 只查自己：本站的免费替代</b><a href="https://hack.haidaoqi.lol/email" style="color:var(--acc);text-decoration:underline">hack.haidaoqi.lol/email</a> 的邮箱体检不查「注册站点」，但能免费用 DoH + RDAP 查 MX / SPF / DMARC / 域名年龄 / 一次性邮箱，适合先给自己的邮箱做一遍健康检查。</div>
+      <div class="note"><b>⑥ 价格会变</b>表中的价格 / 额度 / 名称均按 2026-12-25 调研时各官网与评测页的记录整理，下单前请以官网为准。</div>
+    </div>
+    <details class="refs" id="refs">
+      <summary>📚 参考来源（22 条，原调研对话 2026-12-25）</summary>
+      <ol>
+        <li><a href="https://osintverse.com/docs/providers/osint-industries" target="_blank" rel="noopener">OSINT Industries API 文档与价格（OSINTverse）</a></li>
+        <li><a href="https://osint-s.com/tools/osint-industries/" target="_blank" rel="noopener">OSINT Industries 评测（OSINT-S）</a></li>
+        <li><a href="https://www.predictasearch.com/api-docs/v1/introduction" target="_blank" rel="noopener">Predicta Search API v1 文档</a></li>
+        <li><a href="https://osinttools.io/apis/predicta-search/" target="_blank" rel="noopener">Predicta Search API 说明（OSINTtools.io）</a></li>
+        <li><a href="https://apify.com/ntriqpro/email-osint-search/api" target="_blank" rel="noopener">Apify Email OSINT Checker（Holehe）</a></li>
+        <li><a href="https://apify.com/vero-api/email-osint/api" target="_blank" rel="noopener">Apify Email OSINT（vero-api）</a></li>
+        <li><a href="https://apify.com/complete_analogy/openosint-email-recon/api" target="_blank" rel="noopener">Apify OpenOSINT Email Recon</a></li>
+        <li><a href="https://docs.seon.io/api-reference/email-api" target="_blank" rel="noopener">SEON Email API 文档</a></li>
+        <li><a href="https://github.com/KatrielMoses/MailAccess" target="_blank" rel="noopener">MailAccess GitHub 仓库</a></li>
+        <li><a href="https://alterscout.com/tool/mailaccess" target="_blank" rel="noopener">MailAccess 评测与价格</a></li>
+        <li><a href="https://osintbench.com/tools/epieos/" target="_blank" rel="noopener">Epieos 评测（OSINTBench）</a></li>
+        <li><a href="https://ransomnews.com/epieos-vs-osint-industries-2026/" target="_blank" rel="noopener">Epieos vs OSINT Industries 对比</a></li>
+        <li><a href="https://revealer.us/blog/osintsearch-vs-emailosint" target="_blank" rel="noopener">EmailOSINT / OSINTsearch / Behind The Email 对比（Revealer）</a></li>
+        <li><a href="https://revealemail.com/ru/email-lookup-api/" target="_blank" rel="noopener">RevealEmail 反向邮箱 API</a></li>
+        <li><a href="https://haveibeenpwned.com/Subscription" target="_blank" rel="noopener">Have I Been Pwned 订阅页</a></li>
+        <li><a href="https://leakcheck.io/data-breach-api" target="_blank" rel="noopener">LeakCheck Data Breach API</a></li>
+        <li><a href="https://leakcheck.io/pricing" target="_blank" rel="noopener">LeakCheck 价格</a></li>
+        <li><a href="https://osintbench.com/tools/dehashed/" target="_blank" rel="noopener">DeHashed 评测与价格（OSINTBench）</a></li>
+        <li><a href="https://emailrep.io/key" target="_blank" rel="noopener">EmailRep API Key 页面</a></li>
+        <li><a href="https://www.zhihu.com/question/24777577" target="_blank" rel="noopener">reg007 原理讨论（知乎）</a></li>
+        <li><a href="https://osintverse.com/docs/pricing" target="_blank" rel="noopener">OSINTverse 价格</a></li>
+        <li><a href="https://github.com/megadose/holehe" target="_blank" rel="noopener">Holehe（megadose/holehe）</a></li>
+      </ol>
+    </details>
+  </section>
+</main>
+
+<footer><div class="wrap in">
+  <div>© 海盗旗 haidaoqi.lol · 邮箱注册查询 &amp; API 服务汇总 · <a href="https://acg.haidaoqi.lol/">返回 ACG 博客</a></div>
+  <div><a href="https://hack.haidaoqi.lol/">hack.haidaoqi.lol</a> · <a href="/learn/">学习站</a> · <a href="/sites/">站点云图</a></div>
+</div></footer>
+
+<script>
+(function () {
+  var CATS = { direct: '直接查询 · 列注册站点', breach: '泄露库', oss: '开源自建' };
+  var KEYS = { self: '自助拿 Key', included: '付费自带 Key', sales: '联系销售 / 企业', open: '开源自建', none: '无 API' };
+  var BANDS = { free: '免费', low: '低价 · 按次', mid: '中价', high: '高价 / 企业' };
+  var BAND_ORDER = { free: 0, low: 1, mid: 2, high: 3 };
+
+  var SERVICES = [
+    // ── 一、直接「输入邮箱 → 列出注册过的网站」，并提供 API Key ──
+    { id: 'osint-industries', name: 'OSINT Industries', host: 'osint.industries', cat: 'direct', rank: 1,
+      cover: '约 400+ 邮箱模块（另有 43 个高级模块）', key: '付费套餐自带 Key，POST /v2/request', keyType: 'included', selfKey: true,
+      price: 'Intermediate £49/月（100 次）· Advanced £99/月（300 次）', band: 'mid', hasFree: false,
+      note: '最贴合需求：输入邮箱列出注册过的网站；需要审核，且仅限商业或专业用途。', flags: ['覆盖最全', '需审核'],
+      url: 'https://www.osint.industries/', urlLabel: '打开官网',
+      docs: [{ label: 'API 文档 / 价格', url: 'https://osintverse.com/docs/providers/osint-industries' }, { label: '评测', url: 'https://osint-s.com/tools/osint-industries/' }] },
+    { id: 'predicta', name: 'Predicta Search', host: 'predictasearch.com', cat: 'direct', rank: 2,
+      cover: '约 1700+ 来源（社交、泄露库、WHOIS 等）', key: '后台自助生成 Key，请求头 x-api-key', keyType: 'self', selfKey: true,
+      price: '有免费额度；Basic €7.99/月起，Pro €239.99/月', band: 'low', hasFree: true,
+      note: '支持 email、phone、name、username，按次扣积分。', flags: ['自助 Key', '有免费额度'],
+      url: 'https://www.predictasearch.com/', urlLabel: '打开官网',
+      docs: [{ label: 'API v1 文档', url: 'https://www.predictasearch.com/api-docs/v1/introduction' }, { label: 'API 说明', url: 'https://osinttools.io/apis/predicta-search/' }] },
+    { id: 'tracefind', name: 'TraceFind', host: 'tracefind.info', cat: 'direct', rank: 3,
+      cover: '约 500 个邮箱站点、1000 个用户名站点', key: 'API Token / OAuth，提供 MCP 端点', keyType: 'self', selfKey: true,
+      price: '按积分，查无结果退款', band: 'low', hasFree: false,
+      note: '专门查「邮箱注册了哪些服务」，还提供 MCP 端点。', flags: ['自助 Key', '查无结果退款'],
+      url: 'https://tracefind.info/', urlLabel: '打开官网' },
+    { id: 'seon', name: 'SEON Email API / Digital Footprint', host: 'seon.io', cat: 'direct', rank: 5,
+      cover: '290–350+ 平台', key: 'X-API-KEY 请求头', keyType: 'sales', selfKey: false,
+      price: '试用和商业版，联系销售', band: 'high', hasFree: false,
+      note: '面向反欺诈和风控，返回行业分类计数以及逐个平台的结果。', flags: ['企业风控', '联系销售'],
+      url: 'https://seon.io/', urlLabel: '打开官网',
+      docs: [{ label: 'Email API 文档', url: 'https://docs.seon.io/api-reference/email-api' }] },
+    { id: 'apify', name: 'Apify · Holehe 系列 Actor', host: 'apify.com', cat: 'direct', rank: 4,
+      cover: '100–200+ 站点', key: 'Apify 账号 token，REST 一行调用', keyType: 'self', selfKey: true,
+      price: '按次，约 $0.015/次起；批量 $8/1000 邮箱', band: 'low', hasFree: false,
+      note: 'ntriqpro/email-osint-search、vero-api/email-osint、complete_analogy/openosint-email-recon、ntriqpro/socialscan-osint。', flags: ['自助 Key', '按次付费'],
+      url: 'https://apify.com/ntriqpro/email-osint-search', urlLabel: '打开 Actor',
+      docs: [{ label: 'API', url: 'https://apify.com/ntriqpro/email-osint-search/api' }, { label: 'vero-api', url: 'https://apify.com/vero-api/email-osint' }, { label: 'OpenOSINT Recon', url: 'https://apify.com/complete_analogy/openosint-email-recon' }, { label: 'SocialScan', url: 'https://apify.com/ntriqpro/socialscan-osint' }] },
+    { id: 'emailosint', name: 'EmailOSINT', host: '（官网未核实）', cat: 'direct', rank: 9,
+      cover: '邮箱 OSINT', key: 'Business 档自助提供给 API', keyType: 'self', selfKey: true,
+      price: 'Business $149/月（5000 次，30 次/分钟）；Pro $29/月不含 API', band: 'high', hasFree: false,
+      note: 'Pro 档不含 API；Business 档才给 Key。', flags: ['自助 Key（高价）'],
+      url: 'https://revealer.us/blog/osintsearch-vs-emailosint', urlLabel: '对比文章（来源）' },
+    { id: 'behindtheemail', name: 'Behind The Email', host: '（官网未核实）', cat: 'direct', rank: 8,
+      cover: '邮箱 OSINT + 泄露数据', key: 'Pro 档含 API', keyType: 'included', selfKey: true,
+      price: 'Pro $29.99/月（200 次/天）', band: 'mid', hasFree: false,
+      note: 'Pro 档含 API，同时带泄露数据。', flags: ['含泄露数据'],
+      url: 'https://revealer.us/blog/osintsearch-vs-emailosint', urlLabel: '对比文章（来源）' },
+    { id: 'revealerus', name: 'Revealer.US', host: 'revealer.us', cat: 'direct', rank: 6,
+      cover: '邮箱 / 用户名 / 美国人员', key: '免费层即可获取 API', keyType: 'self', selfKey: true,
+      price: '免费和付费', band: 'free', hasFree: true,
+      note: '免费层即可拿 API。', flags: ['免费额度', '自助 Key'],
+      url: 'https://revealer.us/', urlLabel: '打开官网' },
+    { id: 'revealemail', name: 'RevealEmail', host: 'revealemail.com', cat: 'direct', rank: 7,
+      cover: '反向邮箱查询', key: '注册后发放 Key', keyType: 'self', selfKey: true,
+      price: '积分制，$3.95/3 次起；60 次/分钟', band: 'low', hasFree: false,
+      note: '便宜，60 次/分钟。', flags: ['自助 Key', '按次付费'],
+      url: 'https://revealemail.com/', urlLabel: '打开官网',
+      docs: [{ label: '反向邮箱 API', url: 'https://revealemail.com/ru/email-lookup-api/' }] },
+    { id: 'osintverse', name: 'OSINTverse / SearchIn', host: 'osintverse.com', cat: 'direct', rank: 10,
+      cover: '聚合转售 OSINT Industries、DeHashed、Predicta 等', key: '自有 x-api-key，不提供订阅，按次付费', keyType: 'self', selfKey: true,
+      price: '$0.50–0.70/次，钱包 $20 起', band: 'low', hasFree: false,
+      note: '不想买订阅时的替代方案。', flags: ['自助 Key', '按次付费'],
+      url: 'https://osintverse.com/', urlLabel: '打开官网',
+      docs: [{ label: '价格', url: 'https://osintverse.com/docs/pricing' }] },
+    { id: 'epieos', name: 'Epieos', host: 'epieos.com', cat: 'direct', rank: 11,
+      cover: 'Google、邮箱检查、Skype 等', key: 'API 仅 Custom 企业档，需联系销售', keyType: 'sales', selfKey: false,
+      price: '网页版免费；Osinter €29.99/月（30 次）', band: 'high', hasFree: true,
+      note: '适合手工查询，不适合自助获取 API。', flags: ['网页免费', 'API 需联系'],
+      url: 'https://epieos.com/', urlLabel: '打开官网',
+      docs: [{ label: '评测', url: 'https://osintbench.com/tools/epieos/' }] },
+    { id: 'osintsearch', name: 'OSINTsearch', host: '（官网未核实）', cat: 'direct', rank: 12,
+      cover: '邮箱 OSINT', key: 'API 仅 Enterprise', keyType: 'sales', selfKey: false,
+      price: '企业定制；Pro $49.99/月不含 API', band: 'high', hasFree: false,
+      note: 'Pro 档不含 API。', flags: ['仅企业 API'],
+      url: 'https://revealer.us/blog/osintsearch-vs-emailosint', urlLabel: '对比文章（来源）' },
+
+    // ── 二、泄露库类 ──
+    { id: 'hibp', name: 'Have I Been Pwned', host: 'haveibeenpwned.com', cat: 'breach', rank: 13,
+      cover: '泄露库：查邮箱命中的泄露站点', key: '订阅后获取 Key', keyType: 'included', selfKey: true,
+      price: 'Core 约 $4.39/月起（年付）；Pwned Passwords 免费且无需 Key', band: 'low', hasFree: true,
+      note: '可查某邮箱命中的泄露站点；Pwned Passwords 免费、无需 Key。', flags: ['最知名', '免费密码 API'],
+      url: 'https://haveibeenpwned.com/', urlLabel: '打开官网',
+      docs: [{ label: 'API v3 文档', url: 'https://haveibeenpwned.com/API/v3' }, { label: '订阅页', url: 'https://haveibeenpwned.com/Subscription' }] },
+    { id: 'leakcheck', name: 'LeakCheck', host: 'leakcheck.io', cat: 'breach', rank: 14,
+      cover: '泄露库', key: '后台生成 X-API-Key', keyType: 'included', selfKey: true,
+      price: 'Monthly $9.99/月（200 次/天，Pro API）；Lifetime $69.99；Public API 免费但无 Key', band: 'low', hasFree: true,
+      note: 'Public API 免费但无 Key，只返回泄露名称。', flags: ['有免费额度'],
+      url: 'https://leakcheck.io/', urlLabel: '打开官网',
+      docs: [{ label: 'Data Breach API', url: 'https://leakcheck.io/data-breach-api' }, { label: '价格', url: 'https://leakcheck.io/pricing' }] },
+    { id: 'dehashed', name: 'DeHashed', host: 'dehashed.com', cat: 'breach', rank: 15,
+      cover: '泄露库，数据量很大', key: 'DeHashed-Key 请求头', keyType: 'included', selfKey: true,
+      price: 'API 需 Professional $179.99/月；转售约 $0.50/次', band: 'high', hasFree: false,
+      note: '通过 email:"x@y.com" 查询。', flags: ['数据量最大'],
+      url: 'https://dehashed.com/', urlLabel: '打开官网',
+      docs: [{ label: '评测与价格', url: 'https://osintbench.com/tools/dehashed/' }] },
+    { id: 'snusbase', name: 'Snusbase / IntelX', host: 'snusbase.com · intelx.io', cat: 'breach', rank: 16,
+      cover: '泄露库', key: '付费 Key', keyType: 'included', selfKey: true,
+      price: '见官网', band: 'high', hasFree: false,
+      note: '同类撞库 / 泄露搜索 API。', flags: ['付费 Key'],
+      url: 'https://snusbase.com/', urlLabel: 'Snusbase 官网',
+      docs: [{ label: 'IntelX', url: 'https://intelx.io/' }] },
+
+    // ── 三、开源 + 自建 ──
+    { id: 'holehe', name: 'Holehe', host: 'github.com/megadose/holehe', cat: 'oss', rank: 17,
+      cover: '120+ 站点', key: '无官方 API，Python CLI 运行', keyType: 'open', selfKey: false,
+      price: '免费开源', band: 'free', hasFree: true,
+      note: '最经典；可自己封装成 API（会向目标站点发请求）。', flags: ['开源', '无官方 API'],
+      url: 'https://github.com/megadose/holehe', urlLabel: 'GitHub ↗' },
+    { id: 'mailaccess', name: 'MailAccess', host: 'github.com/KatrielMoses/MailAccess', cat: 'oss', rank: 18,
+      cover: '82 个模块，5300+ 平台', key: '自带 REST API（X-API-Key），可自托管', keyType: 'open', selfKey: true,
+      price: '免费（MIT）；托管版 Pro $9/月含 /v1/enrich API', band: 'low', hasFree: true,
+      note: '自托管免费；托管版自带 API。', flags: ['开源', '自带 REST API'],
+      url: 'https://github.com/KatrielMoses/MailAccess', urlLabel: 'GitHub ↗',
+      docs: [{ label: '评测与价格', url: 'https://alterscout.com/tool/mailaccess' }] },
+    { id: 'openosint', name: 'OpenOSINT', host: 'pypi.org/project/openosint', cat: 'oss', rank: 19,
+      cover: '21 个 OSINT 工具的 CLI / MCP / Web 界面', key: '无（邮箱查询用 holehe）', keyType: 'open', selfKey: false,
+      price: '免费开源', band: 'free', hasFree: true,
+      note: '官方标注会「吵」：会触发站点风控。', flags: ['开源'],
+      url: 'https://pypi.org/project/openosint/', urlLabel: 'PyPI ↗' },
+    { id: 'reg007', name: 'reg007', host: 'reg007.com', cat: 'oss', rank: 20,
+      cover: '中文站点：查邮箱 / 手机号注册过哪些网站', key: '无公开 API', keyType: 'none', selfKey: false,
+      price: '免费（网页）', band: 'free', hasFree: true,
+      note: '原理是探测注册 Ajax 校验、登录差异、找回密码和撞库数据，误报不少。', flags: ['网页站', '无 API'],
+      url: 'https://www.reg007.com/', urlLabel: '打开官网',
+      docs: [{ label: '原理讨论（知乎）', url: 'https://www.zhihu.com/question/24777577' }] },
+    { id: 'blackbird', name: 'Blackbird / GHunt / Socialscan', host: 'github.com', cat: 'oss', rank: 21,
+      cover: '用户名 / Google 账号', key: '无官方 API', keyType: 'open', selfKey: false,
+      price: '免费开源', band: 'free', hasFree: true,
+      note: '主要用于用户名或 Google 账号，不直接给「邮箱注册了哪些站」。', flags: ['开源'],
+      url: 'https://github.com/antoniaci/blackbird', urlLabel: 'Blackbird ↗',
+      docs: [{ label: 'GHunt', url: 'https://github.com/mxrch/GHunt' }, { label: 'Socialscan', url: 'https://github.com/iojw/socialscan' }] }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  var state = { q: '', cat: 'all', band: 'all', selfkey: false, sort: 'rec' };
+
+  function matches(s) {
+    if (state.cat !== 'all' && s.cat !== state.cat) return false;
+    if (state.selfkey && !s.selfKey) return false;
+    if (state.band === 'free' && !s.hasFree) return false;
+    if (state.band === 'low' && !(s.band === 'free' || s.band === 'low')) return false;
+    if (state.band === 'high' && !(s.band === 'mid' || s.band === 'high')) return false;
+    if (state.q) {
+      var hay = (s.name + ' ' + s.host + ' ' + CATS[s.cat] + ' ' + s.cover + ' ' + s.key + ' ' + s.price + ' ' + s.note + ' ' + (s.flags || []).join(' ') + ' ' + KEYS[s.keyType] + ' ' + BANDS[s.band]).toLowerCase();
+      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) < 0) return false;
+    }
+    return true;
+  }
+  function filtered() {
+    var list = SERVICES.filter(matches);
+    if (state.sort === 'price') list.sort(function (a, b) { return (BAND_ORDER[a.band] - BAND_ORDER[b.band]) || (a.rank - b.rank); });
+    else if (state.sort === 'name') list.sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
+    else list.sort(function (a, b) { return a.rank - b.rank; });
+    return list;
+  }
+  function pillCat(s) { return '<span class="pill cat-' + s.cat + '">' + esc(CATS[s.cat]) + '</span>'; }
+  function pillKey(s) { return '<span class="pill k-' + s.keyType + '">' + esc(KEYS[s.keyType]) + '</span>'; }
+  function pillFree(s) { return s.hasFree ? '<span class="pill free">有免费额度</span>' : ''; }
+  function linkBtn(s) { return '<a class="btn primary sm" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.urlLabel || '打开站点') + ' ↗</a>'; }
+  function docBtns(s) { return (s.docs || []).map(function (d) { return '<a class="btn sm" href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.label) + ' ↗</a>'; }).join(''); }
+
+  function cardHtml(s) {
+    return '<article class="svc" data-id="' + esc(s.id) + '">' +
+      '<div class="pills">' + pillCat(s) + pillKey(s) + pillFree(s) + '</div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<div class="host">' + esc(s.host) + '</div>' +
+      '<p class="desc">' + esc(s.cover) + '</p>' +
+      '<dl class="meta">' +
+        '<div><dt>API Key</dt><dd>' + esc(s.key) + '</dd></div>' +
+        '<div><dt>价格</dt><dd>' + esc(s.price) + '</dd></div>' +
+        '<div><dt>备注</dt><dd>' + esc(s.note) + '</dd></div>' +
+      '</dl>' +
+      '<div class="svc-links">' + linkBtn(s) + docBtns(s) + '</div>' +
+      '</article>';
+  }
+  function rowHtml(s) {
+    return '<tr data-id="' + esc(s.id) + '">' +
+      '<td class="nm">' + esc(s.name) + '<small>' + esc(s.host) + '</small></td>' +
+      '<td class="num">' + pillCat(s) + '</td>' +
+      '<td>' + esc(s.cover) + '</td>' +
+      '<td>' + pillKey(s) + '<br>' + esc(s.key) + '</td>' +
+      '<td>' + esc(s.price) + '</td>' +
+      '<td>' + esc(s.note) + '</td>' +
+      '<td class="num"><a href="' + esc(s.url) + '" target="_blank" rel="noopener" style="color:var(--acc);font-weight:800">' + esc((s.urlLabel || '打开').replace(' ↗', '')) + ' ↗</a></td>' +
+      '</tr>';
+  }
+
+  function renderList() {
+    var list = filtered();
+    $('cards').innerHTML = list.length ? list.map(cardHtml).join('') : '<div class="empty" style="grid-column:1/-1">没有匹配的服务 —— 试试<a href="#" id="empty-reset" style="color:var(--acc)">清空筛选</a>。</div>';
+    $('tbody').innerHTML = list.length ? list.map(rowHtml).join('') : '<tr><td colspan="7" style="color:var(--mut);text-align:center;padding:22px">没有匹配的服务</td></tr>';
+    $('count').innerHTML = '显示 <b>' + list.length + '</b> / ' + SERVICES.length + ' 个服务' + (state.q ? ' · 关键词「' + esc(state.q) + '」' : '') + (state.cat !== 'all' ? ' · ' + CATS[state.cat] : '') + (state.selfkey ? ' · 仅自助 Key' : '');
+    var er = $('empty-reset');
+    if (er) er.addEventListener('click', function (e) { e.preventDefault(); resetFilters(); });
+  }
+
+  function resetFilters() {
+    state.q = ''; state.cat = 'all'; state.band = 'all'; state.selfkey = false; state.sort = 'rec';
+    $('q').value = ''; $('band').value = 'all'; $('sort').value = 'rec'; $('selfkey').checked = false;
+    document.querySelectorAll('#cat-chips .chip').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-cat') === 'all'); });
+    renderList();
+  }
+
+  // ── 怎么选 wizard ──
+  var W = { need: 'sites', budget: 'any', key: 'any' };
+  function scoreOf(s) {
+    var sc = 0, why = [];
+    if (W.need === 'sites') { if (s.cat === 'direct') { sc += 3; why.push('能查邮箱注册过的站点'); } else if (s.cat === 'breach') sc += 1; else sc -= 1; }
+    else if (W.need === 'breach') { if (s.cat === 'breach') { sc += 4; why.push('泄露库'); } else sc -= 2; }
+    else if (W.need === 'oss') { if (s.cat === 'oss') { sc += 4; why.push('开源可自建'); } else sc -= 2; }
+    else if (W.need === 'risk') { if (s.keyType === 'sales') { sc += 4; why.push('面向企业 / 风控'); } else if (s.cat === 'direct') sc += 1; }
+    if (W.budget === 'free') { if (s.hasFree) { sc += 2; why.push('有免费额度'); } else sc -= 2; }
+    else if (W.budget === 'low') { if (s.band === 'low' || s.band === 'free') { sc += 2; why.push('价格低 / 按次'); } else sc -= 1; }
+    else if (W.budget === 'ent') { if (s.band === 'high' || s.band === 'mid') { sc += 1; why.push('中高价档'); } }
+    if (W.key === 'self') { if (s.selfKey) { sc += 3; why.push('在线自助拿 Key'); } else sc -= 3; }
+    else if (W.key === 'no') { if (s.keyType === 'open' || s.keyType === 'none' || s.category === 'oss') sc += 2; else if (s.keyType === 'self') sc += 1; }
+    if (s.rank <= 3) sc += 0.5;
+    return { sc: sc, why: why };
+  }
+  function renderRec() {
+    var scored = SERVICES.map(function (s) { return { s: s, r: scoreOf(s) }; }).filter(function (x) { return x.r.sc > 0; });
+    scored.sort(function (a, b) { return (b.r.sc - a.r.sc) || (a.s.rank - b.s.rank); });
+    var top = scored.slice(0, 3);
+    if (!top.length) { $('rec-out').innerHTML = '<div class="empty" style="grid-column:1/-1">这组条件太苛刻了 —— 放宽一下预算或 API Key 选项。</div>'; return; }
+    $('rec-out').innerHTML = top.map(function (x, i) {
+      var s = x.s;
+      return '<article class="rec" data-id="' + esc(s.id) + '">' +
+        '<div class="rk">推荐 ' + (i + 1) + ' · 匹配度 ' + Math.round(Math.min(100, x.r.sc / 12 * 100)) + '%</div>' +
+        '<h4>' + esc(s.name) + '</h4>' +
+        '<div class="pills">' + pillCat(s) + pillKey(s) + pillFree(s) + '</div>' +
+        '<div class="why">' + x.r.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' +
+        '<p>' + esc(s.cover) + ' · ' + esc(s.price) + '</p>' +
+        '<div class="svc-links">' + linkBtn(s) + docBtns(s) + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function init() {
+    // stats
+    $('st-total').textContent = SERVICES.length;
+    $('st-self').textContent = SERVICES.filter(function (s) { return s.selfKey; }).length;
+    $('st-free').textContent = SERVICES.filter(function (s) { return s.hasFree; }).length;
+
+    $('q').addEventListener('input', function () { state.q = this.value.trim(); renderList(); });
+    $('band').addEventListener('change', function () { state.band = this.value; renderList(); });
+    $('sort').addEventListener('change', function () { state.sort = this.value; renderList(); });
+    $('selfkey').addEventListener('change', function () { state.selfkey = this.checked; renderList(); });
+    $('reset').addEventListener('click', resetFilters);
+    document.querySelectorAll('#cat-chips .chip').forEach(function (c) {
+      c.addEventListener('click', function () {
+        document.querySelectorAll('#cat-chips .chip').forEach(function (x) { x.classList.remove('on'); });
+        c.classList.add('on'); state.cat = c.getAttribute('data-cat'); renderList();
+      });
+    });
+    document.querySelectorAll('.chips[data-w]').forEach(function (grp) {
+      var w = grp.getAttribute('data-w');
+      grp.querySelectorAll('.chip').forEach(function (c) {
+        c.addEventListener('click', function () {
+          grp.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+          c.classList.add('on'); W[w] = c.getAttribute('data-v'); renderRec();
+        });
+      });
+    });
+    renderList();
+    renderRec();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

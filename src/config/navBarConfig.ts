@@ -151,6 +151,15 @@ export const navBarConfig: NavBarConfig = {
 			external: true,
 		},
 
+		// 邮箱注册查询 & API 服务汇总（静态页：public/email-api/index.html → /email-api/）
+		// 同样必须 external: true（静态页不含 #content-wrapper，Swup 站内跳转会卡在加载动画）
+		{
+			name: "邮箱 API",
+			url: "https://acg.haidaoqi.lol/email-api/",
+			icon: "material-symbols:key",
+			external: true,
+		},
+
 		// 自定义一级下拉菜单示例：外部链接集合
 		{
 			name: "Links",
